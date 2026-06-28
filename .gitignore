@@ -1,28 +1,21 @@
-# Dependencies
 node_modules/
 
-# Environment variables
 .env
 .env.*
 !.env.example
 
-# Logs
 logs/
 *.log
 npm-debug.log*
 
-# Runtime
 pids/
 *.pid
 
-# Coverage
 coverage/
 
-# OS
 .DS_Store
 Thumbs.db
 
-# Editor
 .vscode/
 .idea/
 .cursor/
