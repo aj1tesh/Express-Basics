@@ -53,6 +53,7 @@ const loginUser = asyncHandler(async (req, res) => {
             }
         }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '15m' });
         res.status(200).json({ accessToken });
+        return;
     }
     res.status(401);
     throw new Error('Invalid credentials');
@@ -62,7 +63,7 @@ const loginUser = asyncHandler(async (req, res) => {
 //@route GET /api/users/current
 //@access Private
 const getCurrentUser = asyncHandler(async (req, res) => {
-    res.status(200).json({ _id: req.user._id, email: req.user.email, name: req.user.name });
+    res.status(200).json({ _id: req.user.id, email: req.user.email, name: req.user.name });
 });
 
 module.exports = { registerUser, loginUser, getCurrentUser };
